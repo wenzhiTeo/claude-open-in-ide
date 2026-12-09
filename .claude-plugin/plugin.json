@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "license": "MIT",
   "author": { "name": "wenzhiTeo", "url": "https://github.com/wenzhiTeo" },
-  "repository": "https://github.com/wenzhiTeo/open-in-ide",
+  "repository": "https://github.com/wenzhiTeo/claude-open-in-ide",
   "description": "Open the project, or a file at a line, in your own IDE (CodeBuddy, VS Code, Cursor, Trae, JetBrains...) from a right-click or a slash command",
   "userConfig": {
     "editor": {
