@@ -1,0 +1,36 @@
+{
+  "name": "open-in-ide",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": { "name": "wenzhiTeo", "url": "https://github.com/wenzhiTeo" },
+  "repository": "https://github.com/wenzhiTeo/open-in-ide",
+  "description": "Open the project, or a file at a line, in your own IDE (CodeBuddy, VS Code, Cursor, Trae, JetBrains...) from a right-click or a slash command",
+  "userConfig": {
+    "editor": {
+      "type": "string",
+      "title": "Editor",
+      "description": "The IDE to open files in",
+      "default": "codebuddy-cn",
+      "options": [
+        "codebuddy-cn",
+        "codebuddy",
+        "vscode",
+        "cursor",
+        "windsurf",
+        "trae",
+        "trae-cn",
+        "zed",
+        "goland",
+        "idea",
+        "pycharm",
+        "webstorm"
+      ]
+    },
+    "cliPath": {
+      "type": "string",
+      "title": "CLI path (optional)",
+      "description": "Full path to the editor's command-line launcher, when it is not found on its own (needed on Windows and Linux for CodeBuddy)",
+      "default": ""
+    }
+  }
+}

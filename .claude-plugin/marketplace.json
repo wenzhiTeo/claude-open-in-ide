@@ -1,0 +1,5 @@
+{
+  "name": "open-in-ide",
+  "owner": { "name": "wenzhiTeo" },
+  "plugins": [{ "name": "open-in-ide", "source": "./" }]
+}
