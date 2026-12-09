@@ -1,4 +1,4 @@
-# open-in-ide
+# claude-open-in-ide
 
 A Claude Code mod that opens your project, or a file at a specific line, in the IDE you actually use: CodeBuddy, VS Code, Cursor, Windsurf, Trae, Zed, or a JetBrains IDE.
 
@@ -23,7 +23,7 @@ Claude Code's built-in "Open in" menu only covers a few editors. This mod adds:
 In a Claude Code terminal session:
 
 ```
-/plugin install open-in-ide --marketplace wenzhiTeo/open-in-ide
+/plugin install open-in-ide --marketplace wenzhiTeo/claude-open-in-ide
 ```
 
 Answer `y` to add the marketplace, then pick the **user** scope so the mod runs in every session.
@@ -31,16 +31,16 @@ Answer `y` to add the marketplace, then pick the **user** scope so the mod runs 
 From a shell:
 
 ```bash
-claude plugin install open-in-ide --marketplace wenzhiTeo/open-in-ide
+claude plugin install open-in-ide --marketplace wenzhiTeo/claude-open-in-ide
 ```
 
-In the desktop app, where `/plugin` does not run: click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `wenzhiTeo/open-in-ide`, then **Add plugin**.
+In the desktop app, where `/plugin` does not run: click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `wenzhiTeo/claude-open-in-ide`, then **Add plugin**.
 
 ### From a local clone
 
 ```bash
-git clone https://github.com/wenzhiTeo/open-in-ide.git
-claude plugin marketplace add ./open-in-ide
+git clone https://github.com/wenzhiTeo/claude-open-in-ide.git
+claude plugin marketplace add ./claude-open-in-ide
 claude plugin install open-in-ide@open-in-ide --scope user
 ```
 
