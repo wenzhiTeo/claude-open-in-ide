@@ -311,31 +311,32 @@ export const register: Register = (on, options) => {
   })
 
   on('command.run', { command: 'open-in-ide' }, async ($, e) => {
-    const cwd = await $.session.cwd()
+    // Not session.cwd(): that follows the shell's `cd`.
+    const project = await $.session.root()
     const home = await $.env.get('HOME')
-    const parsed = e.args.trim() === '' ? { path: cwd } : parseTarget(e.args)
+    const parsed = e.args.trim() === '' ? { path: project } : parseTarget(e.args)
     if (parsed === undefined) {
       return { text: `Not a file path: ${e.args.trim()}`, isTextDisplayOnly: true }
     }
 
-    const target = resolveTarget(parsed, cwd, home)
+    const target = resolveTarget(parsed, project, home)
     if ((await probe($, target.path)) === false) {
       return { text: `No such file: ${target.path}`, isTextDisplayOnly: true }
     }
 
-    const { message } = await openIn($, options, target, cwd)
+    const { message } = await openIn($, options, target, project)
 
     return { text: message, isTextDisplayOnly: true }
   })
 
   on('ui.render', { component: 'ContextMenu' }, async ($, e) => {
     const { Box, Button, Text } = $.ui.resolve(e)
-    const cwd = await $.session.cwd()
+    const project = await $.session.root()
     const home = await $.env.get('HOME')
-    const file = await findTarget(e.props, cwd, home, path => probe($, path))
+    const file = await findTarget(e.props, project, home, path => probe($, path))
 
     const press = (target: Target) => async () => {
-      const { ok, message } = await openIn($, options, target, cwd)
+      const { ok, message } = await openIn($, options, target, project)
       $.ui.toast(message, ok ? { timeoutMs: 2500 } : undefined)
     }
 
@@ -350,8 +351,8 @@ export const register: Register = (on, options) => {
             </Text>
           </Button>
         )}
-        <Button key="open-project" onPress={press({ path: cwd })}>
-          Open project in {editor.label} <Text dimColor>{baseName(cwd)}</Text>
+        <Button key="open-project" onPress={press({ path: project })}>
+          Open project in {editor.label} <Text dimColor>{baseName(project)}</Text>
         </Button>
       </Box>
     )

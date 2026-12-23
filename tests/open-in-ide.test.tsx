@@ -13,9 +13,10 @@ const MENU = { plugin: 'open-in-ide', surface: 'desktop', component: 'ContextMen
 
 // Nothing sits beneath the plugin in a test: these hooks stand for the engine
 // on a Mac where CodeBuddy CN is installed. Each returns what ran.
-function fakeMac(on: On) {
+function fakeMac(on: On, shell = CWD) {
   const ran: (readonly string[])[] = []
-  on('session.cwd', () => ({ value: CWD }))
+  on('session.root', () => ({ value: CWD }))
+  on('session.cwd', () => ({ value: shell }))
   on('session.info', () => ({ value: { transcriptPath: '/tmp/t.jsonl', platform: 'macos' } }))
   on('env.get', (_, e) => ({ value: e.name === 'HOME' ? '/Users/me' : undefined }))
   on('fs.exists', (_, e) => ({ value: FILES.has(e.path) }))
@@ -49,6 +50,17 @@ test('the project row opens the session folder', async ($, on) => {
   await ui.press({ key: 'open-project' })
   expect(ran).toEqual([[CLI, CWD]])
   await ui.unmount()
+})
+
+test('a shell cd into another folder does not change what opens', async ($, on) => {
+  const ran = fakeMac(on, `${CWD}/.claude/worktrees/public`)
+  const ui = await $.ui.mount({ ...MENU, props: { link: { href: 'src/main.go:42' } } })
+
+  await ui.press({ key: 'open-project' })
+  await ui.press({ key: 'open-file' })
+  await ui.unmount()
+  await $.command.run({ ...TYPED, command: 'open-in-ide', args: '' })
+  expect(ran).toEqual([[CLI, CWD], [CLI, CWD, '-g', `${CWD}/src/main.go:42`], [CLI, CWD]])
 })
 
 test('a web link gets no file row', async ($, on) => {

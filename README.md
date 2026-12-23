@@ -13,7 +13,7 @@ Claude Code's built-in "Open in" menu only covers a few editors. This mod adds:
 
 ## Requirements
 
-- Claude Code CLI 2.1.287 or later, or the Claude desktop app 2.1.286 or later (mods support).
+- Claude Code CLI 2.1.330 or later, or the Claude desktop app 2.1.286 or later (mods support).
 - The IDE installed on the same machine Claude Code runs on.
 
 ## Install
@@ -75,7 +75,7 @@ Web links (`https://...`) never get a file row.
 
 ### Path formats it understands
 
-- Relative paths, resolved against the session's working folder: `src/main.go`, `./src/main.go`
+- Relative paths, resolved against the session's project folder: `src/main.go`, `./src/main.go`
 - Absolute and home paths: `/Users/me/project/a.go`, `~/project/a.go`, `C:\project\a.go`
 - Line and column suffixes: `a.go:42`, `a.go:42:7`, `a.go:42-50` (opens line 42)
 - GitHub-style anchors: `a.go#L42`, `a.go#L42C7`
@@ -136,7 +136,7 @@ The mod has been tested on macOS only. Windows and Linux support follows the sam
 ## Limitations
 
 - The right-click rows only appear in the Claude **desktop app**. The terminal has no context menu, so use `/open-in-ide` there.
-- Paths are resolved against the session's working folder. In a session with no project folder, "Open project" opens the folder the app created for that session.
+- Paths are resolved against the session's project folder, even after a shell `cd` elsewhere. In a session with no project folder, "Open project" opens the folder the app created for that session.
 - Mods cannot add entries to the desktop app's right-hand sidebar or its built-in "Open in" menu.
 - The mod opens the IDE on the machine where Claude Code runs. In a cloud or remote session, that is not your computer.
 
