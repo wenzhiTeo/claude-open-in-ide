@@ -1,6 +1,6 @@
 {
   "name": "open-in-ide",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "author": { "name": "wenzhiTeo", "url": "https://github.com/wenzhiTeo" },
   "repository": "https://github.com/wenzhiTeo/claude-open-in-ide",
