@@ -133,12 +133,36 @@ When the app has no launcher it can find, the mod falls back to `open -a <App> <
 
 The mod has been tested on macOS only. Windows and Linux support follows the same launcher conventions but is untested; reports and fixes are welcome.
 
+## What it runs, reads and sends
+
+- **Runs:** your IDE's command-line launcher, or macOS's `open`, and only when you click one of its rows or type `/open-in-ide`. If you set `cliPath`, it runs the program at that path.
+- **Reads:** the session's project folder, your operating system, the `HOME` environment variable, and whether the path you clicked or typed exists and is a file or a folder. It never reads what is inside your files.
+- **Sends:** nothing. The mod makes no network requests, collects no data and stores nothing. Your IDE is a separate program with its own privacy policy.
+
+The mod is an independent project. It is not made or endorsed by Anthropic or by the makers of the IDEs it opens.
+
 ## Limitations
 
 - The right-click rows only appear in the Claude **desktop app**. The terminal has no context menu, so use `/open-in-ide` there.
 - Paths are resolved against the session's project folder, even after a shell `cd` elsewhere. In a session with no project folder, "Open project" opens the folder the app created for that session.
 - Mods cannot add entries to the desktop app's right-hand sidebar or its built-in "Open in" menu.
 - The mod opens the IDE on the machine where Claude Code runs. In a cloud or remote session, that is not your computer.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| No rows from this mod in the right-click menu | Use the desktop app: the terminal has no context menu. In a session that was already open when you installed the mod, run `/reload-plugins`. |
+| **Open project** is there, but no **Open in** row for a file | The file has to exist, and relative paths start from the session's project folder. |
+| `No such file: ...` | Check the path in the message, or pass an absolute path. |
+| The wrong IDE opens | Set the `editor` option. See [Configuration](#configuration). |
+| The file opens, but not at the line | On macOS the mod did not find the launcher inside your IDE's app. Set `cliPath` to the launcher. |
+| `Could not open ...: set the plugin's cliPath option` | On Windows and Linux this IDE has no default launcher. Set `cliPath`. |
+| `Could not open ...` with another message | The launcher failed, and the message is its own. Check that the IDE is installed, or set `cliPath`. |
+
+## Support
+
+Report bugs and ask questions in [GitHub issues](https://github.com/wenzhiTeo/claude-open-in-ide/issues). For a security problem, open an issue that says only that you found one, without the details, and you will get a private way to send them.
 
 ## Disable or uninstall
 
@@ -156,6 +180,7 @@ claude plugin uninstall open-in-ide@open-in-ide
 
 ```
 .claude-plugin/plugin.json        manifest and the two options
+.claude-plugin/icon.png           icon for the plugin directory
 .claude-plugin/marketplace.json   makes this repository installable
 hooks/hooks.json                  points at the hooks module
 hooks/register.tsx                the mod: context menu, slash command, launchers

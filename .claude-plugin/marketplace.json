@@ -1,5 +1,6 @@
 {
   "name": "open-in-ide",
+  "description": "Open your project, or a file at a line, in your own IDE from Claude Code",
   "owner": { "name": "wenzhiTeo" },
   "plugins": [{ "name": "open-in-ide", "source": "./" }]
 }

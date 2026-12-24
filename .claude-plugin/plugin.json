@@ -1,9 +1,15 @@
 {
   "name": "open-in-ide",
+  "displayName": "Open in IDE",
   "version": "0.1.1",
   "license": "MIT",
   "author": { "name": "wenzhiTeo", "url": "https://github.com/wenzhiTeo" },
   "repository": "https://github.com/wenzhiTeo/claude-open-in-ide",
+  "homepage": "https://github.com/wenzhiTeo/claude-open-in-ide",
+  "documentationUrl": "https://github.com/wenzhiTeo/claude-open-in-ide#readme",
+  "supportUrl": "https://github.com/wenzhiTeo/claude-open-in-ide/issues",
+  "keywords": ["ide", "editor", "context-menu", "vscode", "cursor", "jetbrains", "codebuddy"],
+  "network": { "hosts": [] },
   "description": "Open the project, or a file at a line, in your own IDE (CodeBuddy, VS Code, Cursor, Trae, JetBrains...) from a right-click or a slash command",
   "userConfig": {
     "editor": {
